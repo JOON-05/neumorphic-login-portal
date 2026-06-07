@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset=""UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neumorphic Login Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <input type="checkbox" id="theme-toggle" class="toggle-checkbox">
+
+    <div class="page-wrapper">
+        <label for="theme-toggle" class="toggle-label">
+            <span class="mode-text">Switch Mode </span>
+        </label>
+        <div class="login-card">
+            <h2>Account Login</h2>
+            {% if message %}
+            <p class="status-msg {{ message_class }}">{{ message }}</p>
+            {% endif %}
+            <form action="/" method="POST">
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email (user@example.com)" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password (password123)" required>
+                </div>
+                <button type="submit">Sign In</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

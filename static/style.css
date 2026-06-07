@@ -1,0 +1,103 @@
+/* 1. Theme Configurations */
+:root {
+  --bg-color: #e0e0e0;
+  --text-color: #333333;
+  --shadow-light: #ffffff;
+  --shadow-dark: #bebebe;
+  --accent: #4a90e2;
+}
+
+/* The Checkbox Hack for Dark Mode switching */
+.toggle-checkbox:checked ~ .page-wrapper {
+  --bg-color: #1e1e24;
+  --text-color: #f5f5f5;
+  --shadow-light: #282830;
+  --shadow-dark: #141418;
+  --accent: #357abd;
+}
+
+/* 2. Core Layout */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.toggle-checkbox {
+  display: none; /* Keep the real checkbox hidden */
+}
+
+.page-wrapper {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+/* 3. Neumorphic UI Components */
+.toggle-label {
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 30px;
+  background-color: var(--bg-color);
+  box-shadow: -3px -3px 8px var(--shadow-light), 3px 3px 8px var(--shadow-dark);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.login-card {
+  background-color: var(--bg-color);
+  padding: 40px;
+  border-radius: 30px;
+  width: 320px;
+  box-shadow: -8px -8px 20px var(--shadow-light), 8px 8px 20px var(--shadow-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.input-group input {
+  width: 100%;
+  display:flex;
+  justify-content:center;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: none;
+  outline: none;
+  border-radius: 15px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  /* Concave effect for input boxes */
+  box-shadow: inset -3px -3px 8px var(--shadow-light), inset 3px 3px 8px var(--shadow-dark);
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background-color: var(--accent);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: -4px -4px 10px var(--shadow-light), 4px 4px 10px var(--shadow-dark);
+  transition: transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Backend Message Styles */
+.status-msg {
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.success { color: #2ecc71; }
+.error { color: #e74c3c; }
